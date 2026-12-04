@@ -2,7 +2,11 @@ import AVFoundation
 import GameplayKit
 import SpriteKit
 
-final class SpatialAudioSystem {
+/// Drives an `AVAudioEnvironmentNode` from ECS data: every entity with an
+/// `AudioSourceComponent` becomes a positional sound, and the entity with a
+/// `ListenerComponent` is the listener. Registered in `EntityManager` like
+/// any other system.
+final class SpatialAudioSystem: EntitySystem {
     private let engine = AVAudioEngine()
     private let environment = AVAudioEnvironmentNode()
     private var sources: [AudioSourceComponent] = []
@@ -23,9 +27,41 @@ final class SpatialAudioSystem {
         #endif
     }
 
-    // MARK: - Setup
+    // MARK: - EntitySystem
 
-    func addSource(_ source: AudioSourceComponent) {
+    func addComponent(foundIn entity: GKEntity) {
+        if let source = entity.component(ofType: AudioSourceComponent.self) {
+            addSource(source)
+        }
+        if let listener = entity.component(ofType: ListenerComponent.self) {
+            self.listener = listener
+        }
+    }
+
+    func removeComponent(foundIn entity: GKEntity) {
+        if let source = entity.component(ofType: AudioSourceComponent.self) {
+            removeSource(source)
+        }
+        if let listener = entity.component(ofType: ListenerComponent.self), listener === self.listener {
+            self.listener = nil
+        }
+    }
+
+    func update(deltaTime seconds: TimeInterval) {
+        guard let listener else { return }
+        let listenerPosition = listener.position
+        environment.listenerPosition = listenerPosition
+        environment.listenerAngularOrientation = listener.angularOrientation
+        for source in sources {
+            let position = source.position
+            source.playerNode.position = position
+            source.playerNode.volume = volume(at: position.distance(to: listenerPosition), for: source)
+        }
+    }
+
+    // MARK: - Sources
+
+    private func addSource(_ source: AudioSourceComponent) {
         sources.append(source)
         engine.attach(source.playerNode)
         let format = source.audioFile?.processingFormat
@@ -33,17 +69,14 @@ final class SpatialAudioSystem {
         engine.connect(source.playerNode, to: environment, format: format)
         source.playerNode.position = source.position
         source.playerNode.renderingAlgorithm = .HRTFHQ
+        if engine.isRunning { play(source) }
     }
 
-    func removeSource(_ source: AudioSourceComponent) {
+    private func removeSource(_ source: AudioSourceComponent) {
         source.playerNode.stop()
         engine.disconnectNodeOutput(source.playerNode)
         engine.detach(source.playerNode)
         sources.removeAll { $0 === source }
-    }
-
-    func setListener(_ listener: ListenerComponent) {
-        self.listener = listener
     }
 
     // MARK: - Playback
@@ -68,31 +101,7 @@ final class SpatialAudioSystem {
         source.playerNode.stop()
     }
 
-    // MARK: - Update
-
-    func update() {
-        syncNodePositions()
-        guard let listener else { return }
-        environment.listenerPosition = listener.position
-        environment.listenerAngularOrientation = listener.angularOrientation
-        for source in sources {
-            source.playerNode.position = source.position
-            source.playerNode.volume = volume(from: listener.position, to: source)
-        }
-    }
-
     // MARK: - Private
-
-    private func syncNodePositions() {
-        if let node = listener?.node {
-            listener?.position = AVAudio3DPoint(x: Float(node.position.x), y: 0, z: -Float(node.position.y))
-            listener?.yaw = -Float(node.zRotation) * 180 / .pi
-        }
-        for source in sources {
-            guard let node = source.node else { continue }
-            source.position = AVAudio3DPoint(x: Float(node.position.x), y: 0, z: -Float(node.position.y))
-        }
-    }
 
     // Tries gapless buffer loop first; falls back to completion-handler loop for formats
     // where AVAudioFile.length is imprecise (e.g. VBR MP3).
@@ -117,11 +126,7 @@ final class SpatialAudioSystem {
         }
     }
 
-    private func volume(from listener: AVAudio3DPoint, to source: AudioSourceComponent) -> Float {
-        let dx = source.position.x - listener.x
-        let dy = source.position.y - listener.y
-        let dz = source.position.z - listener.z
-        let dist = max(sqrt(dx*dx + dy*dy + dz*dz), 1)
-        return min(1.0, pow(source.referenceDistance / dist, 2.0))
+    private func volume(at distance: Float, for source: AudioSourceComponent) -> Float {
+        min(1.0, pow(source.referenceDistance / max(distance, 1), 2.0))
     }
 }

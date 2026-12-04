@@ -1,31 +1,14 @@
 import AVFoundation
 import GameplayKit
-import SpriteKit
 
+/// Marks the entity whose node is the "ears" of the spatial audio.
+/// Position and orientation are read from the entity's `GKSKNodeComponent`.
 final class ListenerComponent: GKComponent {
-    var position: AVAudio3DPoint
-    // degrees; positive = counterclockwise from above (facing -z = "screen up" at 0°)
-    var yaw: Float
-
-    // When set, position and yaw are auto-synced from this node every update.
-    weak var node: SKNode?
+    var position: AVAudio3DPoint {
+        node.map { AVAudio3DPoint(scenePoint: $0.position) } ?? .init(x: 0, y: 0, z: 0)
+    }
 
     var angularOrientation: AVAudio3DAngularOrientation {
-        AVAudio3DAngularOrientation(yaw: yaw, pitch: 0, roll: 0)
-    }
-
-    init(
-        position: AVAudio3DPoint = .init(x: 0, y: 0, z: 0),
-        yaw: Float = 0,
-        node: SKNode? = nil
-    ) {
-        self.position = position
-        self.yaw = yaw
-        self.node = node
-        super.init()
-    }
-
-    required init?(coder: NSCoder) {
-        fatalError("init(coder:) not supported")
+        AVAudio3DAngularOrientation(sceneRotation: node?.zRotation ?? 0)
     }
 }
