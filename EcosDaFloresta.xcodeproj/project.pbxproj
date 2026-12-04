@@ -7,11 +7,18 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C0FFEE2030AEC95E005DEF7F /* SpatialMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE1F30AEC95E005DEF7F /* SpatialMath.swift */; };
+		C0FFEE1D30AEC95E005DEF7F /* NodeFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE1C30AEC95E005DEF7F /* NodeFactory.swift */; };
+		C0FFEE1A30AEC95E005DEF7F /* SoundSourceDefinition.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE1930AEC95E005DEF7F /* SoundSourceDefinition.swift */; };
+		C0FFEE1730AEC95E005DEF7F /* GKEntity+Node.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE1630AEC95E005DEF7F /* GKEntity+Node.swift */; };
+		C0FFEE1530AEC95E005DEF7F /* EntityFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE1430AEC95E005DEF7F /* EntityFactory.swift */; };
+		C0FFEE1230AEC95E005DEF7F /* EntityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE1130AEC95E005DEF7F /* EntityManager.swift */; };
 		08EF6E6E1000000000000001 /* EcosDaFlorestaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08EF6E6E1000000000000003 /* EcosDaFlorestaApp.swift */; };
 		08EF6E6E1000000000000002 /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08EF6E6E1000000000000004 /* GameScene.swift */; };
 		B5C759EB30AEC95E005DEF7F /* SpatialAudioSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C759E030AEC95E005DEF7F /* SpatialAudioSystem.swift */; };
 		B5C759EC30AEC95E005DEF7F /* AudioSourceComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C759DD30AEC95E005DEF7F /* AudioSourceComponent.swift */; };
 		B5C759ED30AEC95E005DEF7F /* ListenerComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C759DE30AEC95E005DEF7F /* ListenerComponent.swift */; };
+		C0FFEE0130AEC95E005DEF7F /* MoveToTargetComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FFEE0230AEC95E005DEF7F /* MoveToTargetComponent.swift */; };
 		B5C759EE30AEC95E005DEF7F /* cobra.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B5C759E430AEC95E005DEF7F /* cobra.mp3 */; };
 		B5C759EF30AEC95E005DEF7F /* agua_caverna.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B5C759E330AEC95E005DEF7F /* agua_caverna.mp3 */; };
 		B5C759F030AEC95E005DEF7F /* quebrando_galho.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B5C759E730AEC95E005DEF7F /* quebrando_galho.mp3 */; };
@@ -21,11 +28,18 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		C0FFEE1F30AEC95E005DEF7F /* SpatialMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpatialMath.swift; sourceTree = "<group>"; };
+		C0FFEE1C30AEC95E005DEF7F /* NodeFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeFactory.swift; sourceTree = "<group>"; };
+		C0FFEE1930AEC95E005DEF7F /* SoundSourceDefinition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundSourceDefinition.swift; sourceTree = "<group>"; };
+		C0FFEE1630AEC95E005DEF7F /* GKEntity+Node.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GKEntity+Node.swift"; sourceTree = "<group>"; };
+		C0FFEE1430AEC95E005DEF7F /* EntityFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityFactory.swift; sourceTree = "<group>"; };
+		C0FFEE1130AEC95E005DEF7F /* EntityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntityManager.swift; sourceTree = "<group>"; };
 		08EF6E6E1000000000000003 /* EcosDaFlorestaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EcosDaFlorestaApp.swift; sourceTree = "<group>"; };
 		08EF6E6E1000000000000004 /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
 		08EF6E6E1000000000000005 /* EcosDaFloresta.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EcosDaFloresta.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B5C759DD30AEC95E005DEF7F /* AudioSourceComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioSourceComponent.swift; sourceTree = "<group>"; };
 		B5C759DE30AEC95E005DEF7F /* ListenerComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenerComponent.swift; sourceTree = "<group>"; };
+		C0FFEE0230AEC95E005DEF7F /* MoveToTargetComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveToTargetComponent.swift; sourceTree = "<group>"; };
 		B5C759E030AEC95E005DEF7F /* SpatialAudioSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpatialAudioSystem.swift; sourceTree = "<group>"; };
 		B5C759E330AEC95E005DEF7F /* agua_caverna.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = agua_caverna.mp3; sourceTree = "<group>"; };
 		B5C759E430AEC95E005DEF7F /* cobra.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = cobra.mp3; sourceTree = "<group>"; };
@@ -46,6 +60,39 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		C0FFEE1E30AEC95E005DEF7F /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				C0FFEE1F30AEC95E005DEF7F /* SpatialMath.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		C0FFEE1B30AEC95E005DEF7F /* Nodes */ = {
+			isa = PBXGroup;
+			children = (
+				C0FFEE1C30AEC95E005DEF7F /* NodeFactory.swift */,
+			);
+			path = Nodes;
+			sourceTree = "<group>";
+		};
+		C0FFEE1830AEC95E005DEF7F /* Content */ = {
+			isa = PBXGroup;
+			children = (
+				C0FFEE1930AEC95E005DEF7F /* SoundSourceDefinition.swift */,
+			);
+			path = Content;
+			sourceTree = "<group>";
+		};
+		C0FFEE1330AEC95E005DEF7F /* Entities */ = {
+			isa = PBXGroup;
+			children = (
+				C0FFEE1630AEC95E005DEF7F /* GKEntity+Node.swift */,
+				C0FFEE1430AEC95E005DEF7F /* EntityFactory.swift */,
+			);
+			path = Entities;
+			sourceTree = "<group>";
+		};
 		08EF6E6E1000000000000007 = {
 			isa = PBXGroup;
 			children = (
@@ -57,6 +104,9 @@
 		08EF6E6E1000000000000008 /* EcosDaFloresta */ = {
 			isa = PBXGroup;
 			children = (
+				C0FFEE1E30AEC95E005DEF7F /* Support */,
+				C0FFEE1B30AEC95E005DEF7F /* Nodes */,
+				C0FFEE1830AEC95E005DEF7F /* Content */,
 				B5C759E230AEC95E005DEF7F /* ECS */,
 				B5C759EA30AEC95E005DEF7F /* Resources */,
 				08EF6E6E1000000000000003 /* EcosDaFlorestaApp.swift */,
@@ -78,6 +128,7 @@
 			children = (
 				B5C759DD30AEC95E005DEF7F /* AudioSourceComponent.swift */,
 				B5C759DE30AEC95E005DEF7F /* ListenerComponent.swift */,
+				C0FFEE0230AEC95E005DEF7F /* MoveToTargetComponent.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -93,6 +144,8 @@
 		B5C759E230AEC95E005DEF7F /* ECS */ = {
 			isa = PBXGroup;
 			children = (
+				C0FFEE1330AEC95E005DEF7F /* Entities */,
+				C0FFEE1130AEC95E005DEF7F /* EntityManager.swift */,
 				B5C759DF30AEC95E005DEF7F /* Components */,
 				B5C759E130AEC95E005DEF7F /* Systems */,
 			);
@@ -189,7 +242,14 @@
 				B5C759EB30AEC95E005DEF7F /* SpatialAudioSystem.swift in Sources */,
 				B5C759EC30AEC95E005DEF7F /* AudioSourceComponent.swift in Sources */,
 				B5C759ED30AEC95E005DEF7F /* ListenerComponent.swift in Sources */,
+				C0FFEE0130AEC95E005DEF7F /* MoveToTargetComponent.swift in Sources */,
 				08EF6E6E1000000000000002 /* GameScene.swift in Sources */,
+				C0FFEE2030AEC95E005DEF7F /* SpatialMath.swift in Sources */,
+				C0FFEE1D30AEC95E005DEF7F /* NodeFactory.swift in Sources */,
+				C0FFEE1A30AEC95E005DEF7F /* SoundSourceDefinition.swift in Sources */,
+				C0FFEE1730AEC95E005DEF7F /* GKEntity+Node.swift in Sources */,
+				C0FFEE1530AEC95E005DEF7F /* EntityFactory.swift in Sources */,
+				C0FFEE1230AEC95E005DEF7F /* EntityManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
